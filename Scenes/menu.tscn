@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cadjv4n30d4lt"]
+
+[ext_resource type="Texture2D" uid="uid://c4gw0j52movo5" path="res://icon.svg" id="1_cayip"]
+[ext_resource type="Texture2D" uid="uid://cndh05fxou04j" path="res://Assests/Sprites/logo.png" id="2_158mb"]
+[ext_resource type="PackedScene" uid="uid://badrieug0db8x" path="res://Scenes/player.tscn" id="3_wwsa2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cayip"]
+size = Vector2(127, 124)
+
+[node name="Menu" type="Node2D" unique_id=1858783649]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1347002800]
+position = Vector2(658, 283)
+scale = Vector2(0.48299524, 0.48299524)
+texture = ExtResource("2_158mb")
+
+[node name="Player" parent="." unique_id=2121535171 instance=ExtResource("3_wwsa2")]
+position = Vector2(634, 535)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1335940835]
+position = Vector2(71.00001, 703)
+scale = Vector2(10.695478, 0.9717326)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=25292600]
+position = Vector2(53.5, -52)
+shape = SubResource("RectangleShape2D_cayip")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/CollisionShape2D" unique_id=1038740405]
+texture = ExtResource("1_cayip")
+
+[node name="Quit" type="StaticBody2D" parent="." unique_id=904673481]
+position = Vector2(1147, 538)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Quit" unique_id=976670036]
+
+[node name="Label" type="Label" parent="Quit" unique_id=584306481]
+offset_left = -79.0
+offset_top = -72.0
+offset_right = 55.0
+offset_bottom = 16.0
+theme_override_font_sizes/font_size = 64
+text = "Quit"
