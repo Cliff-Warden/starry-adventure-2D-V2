@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://badrieug0db8x"]
+
+[ext_resource type="Script" uid="uid://bw0grdb46eaha" path="res://Scenes/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://b6xexuujewcge" path="res://Assests/Sprites/starry.png" id="1_v0iea"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12j5o"]
+size = Vector2(28, 26)
+
+[node name="Player" type="CharacterBody2D" unique_id=2121535171]
+script = ExtResource("1_cvnsp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=474940064]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_v0iea")
+offset = Vector2(0, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=764809498]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_12j5o")
