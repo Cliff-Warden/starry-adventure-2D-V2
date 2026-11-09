@@ -4,6 +4,10 @@
 
 Starry Adventure is a very shitty godot platformer
 
-enjoy :3
+<h2>Featuring...</h2>
+- Starry (he is my son <3)
+- The greatest movement code ever™️
+- The exponential car
+- Absolutely no AI slop
 
-we love the exponential car!!!
+enjoy :333
