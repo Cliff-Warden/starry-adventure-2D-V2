@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bldc3b0uoql13"]
+
+[ext_resource type="Texture2D" uid="uid://cndh05fxou04j" path="res://Assests/Sprites/logo.png" id="1_fiahk"]
+[ext_resource type="Script" uid="uid://dcwffu3plib81" path="res://Scripts/logo.gd" id="2_ea0d5"]
+
+[node name="Logo" type="Sprite2D" unique_id=1682131241]
+position = Vector2(658, 283)
+scale = Vector2(0.48299524, 0.48299524)
+texture = ExtResource("1_fiahk")
+script = ExtResource("2_ea0d5")

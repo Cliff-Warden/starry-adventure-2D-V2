@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cadjv4n30d4lt"]
 
 [ext_resource type="Texture2D" uid="uid://c4gw0j52movo5" path="res://icon.svg" id="1_cayip"]
-[ext_resource type="Texture2D" uid="uid://cndh05fxou04j" path="res://Assests/Sprites/logo.png" id="2_158mb"]
+[ext_resource type="PackedScene" uid="uid://bldc3b0uoql13" path="res://Scenes/logo.tscn" id="3_cayip"]
 [ext_resource type="PackedScene" uid="uid://badrieug0db8x" path="res://Scenes/player.tscn" id="3_wwsa2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cayip"]
@@ -9,10 +9,7 @@ size = Vector2(127, 124)
 
 [node name="Menu" type="Node2D" unique_id=1858783649]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1347002800]
-position = Vector2(658, 283)
-scale = Vector2(0.48299524, 0.48299524)
-texture = ExtResource("2_158mb")
+[node name="Logo" parent="." unique_id=1682131241 instance=ExtResource("3_cayip")]
 
 [node name="Player" parent="." unique_id=2121535171 instance=ExtResource("3_wwsa2")]
 position = Vector2(634, 535)

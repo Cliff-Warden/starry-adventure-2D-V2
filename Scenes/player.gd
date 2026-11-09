@@ -2,13 +2,14 @@ extends CharacterBody2D
 
 
 const SPEED = 600.0
-const JUMP_VELOCITY = -650.0
+const JUMP_VELOCITY = -800.0
 
 var jumping = false
-var finished_jump = 0
+var finished_jump = false
 
-var max_fall_modifier = -0.05
+var max_fall_modifier = -0.1
 var current_fall_modifier = 0
+var multAdd = -0.01
 
 #func jump() -> void:
 	#if not Input.is_action_pressed("up") and jumping:
@@ -24,6 +25,7 @@ func _physics_process(delta: float) -> void:
 		jumping = false
 		finished_jump = false
 		current_fall_modifier = 0
+		multAdd = -0.01
 
 	# Handle jump.
 	if (not Input.is_action_pressed("up") and (jumping or finished_jump)) or velocity.y > 0:
@@ -32,7 +34,8 @@ func _physics_process(delta: float) -> void:
 			velocity.y = 0
 		velocity.y += current_fall_modifier * (JUMP_VELOCITY * 2)
 		if current_fall_modifier > max_fall_modifier:
-			current_fall_modifier += -0.01
+			current_fall_modifier += multAdd
+			multAdd += -0.0001
 			
 	if Input.is_action_just_pressed("up") and is_on_floor():
 		jumping = true
