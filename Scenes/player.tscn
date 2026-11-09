@@ -2,12 +2,70 @@
 
 [ext_resource type="Script" uid="uid://bw0grdb46eaha" path="res://Scenes/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://b6xexuujewcge" path="res://Assests/Sprites/starry.png" id="1_v0iea"]
+[ext_resource type="AudioStream" uid="uid://tbnabevs4tsf" path="res://Assests/Sounds/explosion.mp3" id="3_l6n3p"]
+[ext_resource type="Texture2D" uid="uid://chbg268o2kggo" path="res://Assests/Sprites/explosion/841c80fb-632b-4693-aa56-1ce94527ebe4-0.png" id="4_olqyp"]
+[ext_resource type="Texture2D" uid="uid://cvq77vg563un0" path="res://Assests/Sprites/explosion/841c80fb-632b-4693-aa56-1ce94527ebe4-1.png" id="5_wpjfl"]
+[ext_resource type="Texture2D" uid="uid://gsq01bhku54h" path="res://Assests/Sprites/explosion/841c80fb-632b-4693-aa56-1ce94527ebe4-2.png" id="6_bi64h"]
+[ext_resource type="Texture2D" uid="uid://bmqc8qgwprinc" path="res://Assests/Sprites/explosion/841c80fb-632b-4693-aa56-1ce94527ebe4-3.png" id="7_2ijsl"]
+[ext_resource type="Texture2D" uid="uid://c4pth7yd1esiy" path="res://Assests/Sprites/explosion/841c80fb-632b-4693-aa56-1ce94527ebe4-4.png" id="8_p1odr"]
+[ext_resource type="Texture2D" uid="uid://coac4lxlgpw8r" path="res://Assests/Sprites/explosion/841c80fb-632b-4693-aa56-1ce94527ebe4-5.png" id="9_0gysh"]
+[ext_resource type="Texture2D" uid="uid://c07lllbpcjv1j" path="res://Assests/Sprites/explosion/841c80fb-632b-4693-aa56-1ce94527ebe4-6.png" id="10_vfarp"]
+[ext_resource type="Texture2D" uid="uid://cfeg7xx838y6j" path="res://Assests/Sprites/explosion/841c80fb-632b-4693-aa56-1ce94527ebe4-7.png" id="11_y6uwr"]
+[ext_resource type="Texture2D" uid="uid://ble2xas5gulac" path="res://Assests/Sprites/explosion/841c80fb-632b-4693-aa56-1ce94527ebe4-8.png" id="12_83xs0"]
+[ext_resource type="Texture2D" uid="uid://bthb34nat2ai8" path="res://Assests/Sprites/explosion/841c80fb-632b-4693-aa56-1ce94527ebe4-9.png" id="13_ypfnu"]
+[ext_resource type="Texture2D" uid="uid://de23lovyuxaco" path="res://Assests/Sprites/explosion/841c80fb-632b-4693-aa56-1ce94527ebe4-10.png" id="14_xuaoq"]
+[ext_resource type="Texture2D" uid="uid://cw73g076a7x2k" path="res://Assests/Sprites/explosion/841c80fb-632b-4693-aa56-1ce94527ebe4-11.png" id="15_wohnl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_12j5o"]
 size = Vector2(28, 26)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_p8bsu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_olqyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wpjfl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_bi64h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_2ijsl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_p1odr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_0gysh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_vfarp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_y6uwr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_83xs0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ypfnu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_xuaoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_wohnl")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Player" type="CharacterBody2D" unique_id=2121535171]
 script = ExtResource("1_cvnsp")
+metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=474940064]
 texture_filter = 1
@@ -19,3 +77,14 @@ offset = Vector2(0, -0.8)
 position = Vector2(0, -1)
 scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_12j5o")
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=591129210]
+stream = ExtResource("3_l6n3p")
+
+[node name="Explosion" type="AnimatedSprite2D" parent="." unique_id=2055207623]
+z_index = 999
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_p8bsu")
+speed_scale = 4.0
+
+[connection signal="ready" from="." to="." method="_on_ready"]
