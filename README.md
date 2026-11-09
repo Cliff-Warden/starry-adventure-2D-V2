@@ -6,4 +6,4 @@ Starry Adventure is a very shitty godot platformer
 
 enjoy :3
 
-we love the exponential car!!1
+we love the exponential car!!!
