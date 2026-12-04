@@ -23,4 +23,4 @@ func _process(delta: float) -> void:
 		rotation = sin(angle) * CLAMP
 	elif rotation >= -(PI / 4) and isPos == false:
 		angle -= CHANGE
-		rotation = sin(angle) * CLAMP
+		rotation = sin(angle) * CLAMP * delta
